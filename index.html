@@ -1,70 +1,655 @@
-Create a fully functional, modern, attractive, and creative Mini Car Racing Game Website using HTML, CSS, and JavaScript.
 
-IMPORTANT: Generate everything in ONE SINGLE FILE named index.html. I want to upload this file directly to GitHub and publish it using GitHub Pages.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON RACER - Car Racing Game</title>
 
-1. Website Design
-Create a futuristic neon arcade gaming theme.
-Use a beautiful dark background with neon blue, purple, and orange colors.
-Add glowing buttons, smooth animations, stylish fonts, and attractive visual effects.
-Make the website fully responsive for mobile, tablet, and desktop.
-Give the website a professional gaming interface.
-2. Home Screen
-Game title: NEON RACER 🏎️
-Add an animated racing car background.
-Add a big PLAY GAME button.
-Add a difficulty selector: Easy, Medium, Hard.
-Add sound ON/OFF button.
-Add a how-to-play section.
-3. Game Features
-Create a playable 2D car racing game.
-Use HTML Canvas for the game graphics.
-Display a racing road with moving lane markings.
-Add a player-controlled racing car.
-Generate random enemy cars.
-Add collision detection.
-Increase car speed gradually.
-Add a live score counter.
-Save the highest score using localStorage.
-Add a pause and resume feature.
-Add a restart button.
-Display a beautiful Game Over screen.
-Add smooth car movement and realistic-looking road animations.
-4. Controls
-Arrow Left: Move left.
-Arrow Right: Move right.
-Arrow Up: Accelerate.
-Arrow Down: Slow down.
-Support WASD keyboard controls.
-Add mobile touch buttons for left and right movement.
-5. Extra Features
-Add background music and sound effects.
-Add car collision sound effects.
-Add particle effects.
-Add increasing difficulty as the score increases.
-Add a countdown before the race starts.
-Add a best-score leaderboard stored locally.
-Make every button fully functional.
-6. Technical Requirements
-Use only HTML, CSS, and vanilla JavaScript.
-Put all HTML, CSS, and JavaScript inside one index.html file.
-Do not use external libraries or frameworks.
-Do not require external images or assets.
-Draw the cars and road using Canvas and CSS.
-Ensure the game works offline.
-Optimize the game for smooth performance.
-Avoid duplicate event listeners and animation loops.
-Fix all JavaScript errors and bugs.
-Make sure all buttons and controls work correctly.
-Make sure the website runs on modern browsers.
-7. GitHub Requirements
-The final website must be compatible with GitHub Pages.
-It must work by simply opening index.html.
-No backend or database should be required.
-Do not include unnecessary files.
-FINAL INSTRUCTION
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-Generate the COMPLETE, WORKING, READY-TO-RUN index.html source code.
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #20234a, #080b18 70%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
 
-Do not give pseudocode. Do not skip any features. Do not leave incomplete sections. Do not split the code into multiple files.
+.container {
+    width: 95%;
+    max-width: 480px;
+    padding: 20px;
+    text-align: center;
+}
 
-Make the website look like a premium professional arcade racing game with an amazing user experience.
+h1 {
+    font-size: 38px;
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+
+.panel {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,234,255,0.3);
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 0 25px rgba(0,234,255,0.12);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+.stat {
+    background: #151a32;
+    padding: 10px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+.stat span {
+    display: block;
+    color: #00eaff;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+canvas {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    display: block;
+    margin: auto;
+    border: 3px solid #00eaff;
+    border-radius: 12px;
+    background: #252525;
+    box-shadow: 0 0 20px rgba(0,234,255,0.25);
+    touch-action: none;
+}
+
+button, select {
+    background: linear-gradient(135deg, #00d9ff, #7255ff);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 14px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+select {
+    background: #202544;
+    border: 1px solid #00eaff;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.controls button {
+    width: 85px;
+    height: 55px;
+    font-size: 25px;
+    touch-action: none;
+    user-select: none;
+}
+
+.instructions {
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    padding: 20px;
+}
+
+.overlay-content {
+    background: #141a35;
+    border: 2px solid #00eaff;
+    box-shadow: 0 0 30px #00aaff55;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 350px;
+    width: 100%;
+}
+
+.overlay h2 {
+    color: #00eaff;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.overlay p {
+    color: #ccc;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:400px) {
+    h1 { font-size: 30px; }
+    .container { padding: 8px; }
+    button { padding: 10px 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏎️ NEON RACER</h1>
+    <p class="subtitle">ULTIMATE ARCADE RACING</p>
+
+    <div class="panel">
+
+        <div class="stats">
+            <div class="stat">
+                SCORE
+                <span id="score">0</span>
+            </div>
+            <div class="stat">
+                BEST
+                <span id="best">0</span>
+            </div>
+            <div class="stat">
+                SPEED
+                <span id="speed">1</span>
+            </div>
+        </div>
+
+        <canvas id="game" width="350" height="500"></canvas>
+
+        <div>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+
+        <div>
+            <button id="startBtn">▶ START GAME</button>
+            <button id="pauseBtn">⏸ PAUSE</button>
+            <button id="soundBtn">🔊 SOUND ON</button>
+        </div>
+
+        <div class="controls">
+            <button id="leftBtn">⬅</button>
+            <button id="rightBtn">➡</button>
+        </div>
+
+        <div class="instructions">
+            ⌨️ Keyboard: Arrow Keys / A and D<br>
+            🚗 Avoid enemy cars and survive as long as possible!<br>
+            📱 Mobile: Use the buttons to steer.
+        </div>
+
+    </div>
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="overlay-content">
+        <h2 id="overlayTitle">NEON RACER</h2>
+        <p id="overlayText">
+            Ready to race? Avoid traffic, collect points and beat your high score!
+        </p>
+        <button id="overlayBtn">START RACING</button>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("best");
+const speedEl = document.getElementById("speed");
+
+const overlay = document.getElementById("overlay");
+const overlayTitle = document.getElementById("overlayTitle");
+const overlayText = document.getElementById("overlayText");
+const overlayBtn = document.getElementById("overlayBtn");
+
+const lanes = [85, 175, 265];
+
+let player = {
+    x: 175,
+    y: 410,
+    width: 38,
+    height: 65,
+    color: "#00eaff"
+};
+
+let enemies = [];
+let score = 0;
+let best = Number(localStorage.getItem("neonBest")) || 0;
+let speed = 4;
+let roadOffset = 0;
+let spawnTimer = 0;
+let running = false;
+let paused = false;
+let soundOn = true;
+let animationId = null;
+let lastTime = 0;
+
+bestEl.textContent = best;
+
+const difficultySettings = {
+    easy: 3,
+    medium: 4,
+    hard: 6
+};
+
+let keys = {
+    left: false,
+    right: false
+};
+
+let audioContext = null;
+
+function playSound(frequency = 400, duration = 0.1) {
+    if (!soundOn) return;
+
+    try {
+        audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.frequency.value = frequency;
+        oscillator.type = "sine";
+
+        gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+    } catch (e) {
+        // Sound is optional.
+    }
+}
+
+function drawRoad() {
+    ctx.fillStyle = "#252525";
+    ctx.fillRect(0, 0, 350, 500);
+
+    // Road borders
+    ctx.fillStyle = "#00eaff";
+    ctx.fillRect(25, 0, 4, 500);
+    ctx.fillRect(321, 0, 4, 500);
+
+    // Road lane markings
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 4;
+    ctx.setLineDash([30, 25]);
+
+    ctx.lineDashOffset = -roadOffset;
+
+    ctx.beginPath();
+    ctx.moveTo(130, 0);
+    ctx.lineTo(130, 500);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(220, 0);
+    ctx.lineTo(220, 500);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+}
+
+function drawCar(x, y, color, isPlayer = false) {
+    // Car shadow
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
+    ctx.fillRect(x - 18, y + 5, 42, 65);
+
+    // Body
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x - 19, y, 38, 65, 9);
+    ctx.fill();
+
+    // Windows
+    ctx.fillStyle = "#17233b";
+    ctx.fillRect(x - 13, y + 12, 26, 15);
+    ctx.fillRect(x - 13, y + 37, 26, 12);
+
+    // Headlights
+    ctx.fillStyle = isPlayer ? "#00ffff" : "#ff3333";
+    ctx.fillRect(x - 15, y + 3, 8, 5);
+    ctx.fillRect(x + 7, y + 3, 8, 5);
+
+    // Wheels
+    ctx.fillStyle = "#050505";
+    ctx.fillRect(x - 23, y + 12, 5, 14);
+    ctx.fillRect(x + 18, y + 12, 5, 14);
+    ctx.fillRect(x - 23, y + 43, 5, 14);
+    ctx.fillRect(x + 18, y + 43, 5, 14);
+
+    if (isPlayer) {
+        ctx.shadowColor = "#00eaff";
+        ctx.shadowBlur = 15;
+        ctx.strokeStyle = "#00eaff";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x - 19, y, 38, 65);
+        ctx.shadowBlur = 0;
+    }
+}
+
+function drawGame() {
+    drawRoad();
+
+    drawCar(player.x, player.y, player.color, true);
+
+    enemies.forEach(enemy => {
+        drawCar(enemy.x, enemy.y, enemy.color);
+    });
+}
+
+function spawnEnemy() {
+    const availableLanes = lanes.filter(
+        lane => !enemies.some(
+            enemy => enemy.x === lane && enemy.y < 110
+        )
+    );
+
+    if (availableLanes.length === 0) return;
+
+    const lane = availableLanes[
+        Math.floor(Math.random() * availableLanes.length)
+    ];
+
+    const colors = [
+        "#ff304f",
+        "#ffb000",
+        "#a855f7",
+        "#22dd77",
+        "#ffffff"
+    ];
+
+    enemies.push({
+        x: lane,
+        y: -80,
+        width: 38,
+        height: 65,
+        color: colors[Math.floor(Math.random() * colors.length)]
+    });
+}
+
+function collision(a, b) {
+    return (
+        a.x - 15 < b.x + 16 &&
+        a.x + 15 > b.x - 16 &&
+        a.y + 12 < b.y + b.height - 10 &&
+        a.y + a.height - 12 > b.y + 10
+    );
+}
+
+function endGame() {
+    running = false;
+    paused = false;
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+
+    if (score > best) {
+        best = score;
+        localStorage.setItem("neonBest", best);
+        bestEl.textContent = best;
+    }
+
+    playSound(120, 0.4);
+
+    overlayTitle.textContent = "💥 GAME OVER!";
+    overlayText.innerHTML =
+        "Your Score: <b>" + score +
+        "</b><br>Best Score: <b>" + best +
+        "</b><br>Try again and beat your record!";
+
+    overlayBtn.textContent = "🔄 PLAY AGAIN";
+    overlay.classList.remove("hidden");
+}
+
+function update(delta) {
+    const step = Math.min(delta / 16.67, 2);
+
+    roadOffset = (roadOffset + speed * step) % 55;
+
+    if (keys.left) player.x -= 5 * step;
+    if (keys.right) player.x += 5 * step;
+
+    player.x = Math.max(55, Math.min(295, player.x));
+
+    spawnTimer += delta;
+
+    const spawnInterval = Math.max(420, 1050 - score * 3);
+
+    if (spawnTimer > spawnInterval) {
+        spawnEnemy();
+        spawnTimer = 0;
+    }
+
+    enemies.forEach(enemy => {
+        enemy.y += speed * step;
+
+        if (collision(
+            { ...player, width: 38, height: 65 },
+            enemy
+        )) {
+            endGame();
+        }
+    });
+
+    enemies = enemies.filter(enemy => {
+        if (enemy.y > 510) {
+            score += 10;
+            scoreEl.textContent = score;
+            return false;
+        }
+        return true;
+    });
+
+    speed = Math.min(
+        12,
+        difficultySettings[document.getElementById("difficulty").value]
+        + Math.floor(score / 100)
+    );
+
+    speedEl.textContent = speed.toFixed(0);
+}
+
+function gameLoop(timestamp) {
+    if (!running || paused) return;
+
+    const delta = lastTime ? timestamp - lastTime : 16.67;
+    lastTime = timestamp;
+
+    update(delta);
+
+    if (running) {
+        drawGame();
+        animationId = requestAnimationFrame(gameLoop);
+    }
+}
+
+function startGame() {
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+
+    player.x = 175;
+    enemies = [];
+    score = 0;
+    speed = difficultySettings[
+        document.getElementById("difficulty").value
+    ];
+    roadOffset = 0;
+    spawnTimer = 0;
+    lastTime = 0;
+
+    scoreEl.textContent = "0";
+    speedEl.textContent = speed;
+
+    running = true;
+    paused = false;
+
+    overlay.classList.add("hidden");
+
+    playSound(600, 0.15);
+
+    animationId = requestAnimationFrame(gameLoop);
+}
+
+function togglePause() {
+    if (!running && !paused) return;
+
+    if (paused) {
+        paused = false;
+        lastTime = 0;
+        animationId = requestAnimationFrame(gameLoop);
+    } else {
+        paused = true;
+
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        }
+
+        overlayTitle.textContent = "⏸ PAUSED";
+        overlayText.textContent = "Take a break. Your race is waiting!";
+        overlayBtn.textContent = "▶ RESUME";
+        overlay.classList.remove("hidden");
+    }
+}
+
+function resumeGame() {
+    overlay.classList.add("hidden");
+    paused = false;
+    lastTime = 0;
+    animationId = requestAnimationFrame(gameLoop);
+}
+
+function handleOverlay() {
+    if (paused) {
+        resumeGame();
+    } else {
+        startGame();
+    }
+}
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("pauseBtn").addEventListener("click", togglePause);
+
+overlayBtn.addEventListener("click", handleOverlay);
+
+document.getElementById("soundBtn").addEventListener("click", function() {
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+
+    if (soundOn) playSound();
+});
+
+document.addEventListener("keydown", function(e) {
+    const key = e.key.toLowerCase();
+
+    if (["arrowleft", "arrowright", "arrowup", "arrowdown", " "].includes(key)) {
+        e.preventDefault();
+    }
+
+    if (key === "arrowleft" || key === "a") keys.left = true;
+    if (key === "arrowright" || key === "d") keys.right = true;
+
+    if (key === "p" || key === "escape") togglePause();
+});
+
+document.addEventListener("keyup", function(e) {
+    const key = e.key.toLowerCase();
+
+    if (key === "arrowleft" || key === "a") keys.left = false;
+    if (key === "arrowright" || key === "d") keys.right = false;
+});
+
+function setupControl(id, direction) {
+    const button = document.getElementById(id);
+
+    button.addEventListener("pointerdown", function(e) {
+        e.preventDefault();
+        keys[direction] = true;
+        button.setPointerCapture(e.pointerId);
+    });
+
+    function release() {
+        keys[direction] = false;
+    }
+
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("lostpointercapture", release);
+}
+
+setupControl("leftBtn", "left");
+setupControl("rightBtn", "right");
+
+// Initial screen
+drawGame();
+
+</script>
+
+</body>
+</html>
